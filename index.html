@@ -1,242 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Justin Mateo</title>
-    <link rel="stylesheet" href="css/about.css">
-    <script src="js/common.js" defer></script>
-    <script src="js/about.js" defer></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Mateo, EIT</title>
+<meta name="claude:search" content="A personal portfolio site for an electrical and embedded engineer: experience, featured projects with photos, skills, education and hobbies on one scrolling page. The hero is a hardware block diagram of his skills: digital design, embedded firmware, and hardware test. Resume, portfolio, CV website.">
+<meta name="description" content="Justin Ernest Mateo, EIT. Computer engineer in Vancouver, BC working across FPGA and digital design, embedded firmware, and hardware test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident engineer; hardware first, readable in 30 seconds.
+   IDEA: a chip block diagram, the person drawn as an SoC.
+   PICTURE: hero SVG of blocks (digital design, firmware, test) on a shared bus, a dashed block for what's next.
+   COLOUR and TYPE: white ground, charcoal ink, PCB-board dark, one signal-blue accent; Archivo + Source Sans 3.
+   LAYOUT: sticky nav, hero (text + log), now, experience, projects, skills/education, beyond work, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141513);--bg2:light-dark(#f4f3ef,#1d1e1b);--ink:light-dark(#1d1f1c,#ecebe6);--soft:light-dark(#5b5d57,#a9aaa3);
+--line:light-dark(#e2e0d9,#33342f);--acc:light-dark(#1f56c9,#7fa8ff);--acc-ink:light-dark(#ffffff,#0e1530);
+--s1:light-dark(#efe3c2,#4a4433);--s2:light-dark(#d9d3c1,#3c3b33);--s3:light-dark(#cf9e72,#5a4331);--s4:light-dark(#a39380,#4a4238);--s5:light-dark(#5e5246,#2b2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,-apple-system,"Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:8px}
+h3{font-size:20px;font-weight:700}
+a{color:var(--acc)}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.alt{background:var(--bg2)}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font:600 16px/1 "Source Sans 3",sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.meta{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-    <div id="tabsHeader"></div>
 
-    <p style="font-size: xx-large; text-align: center; padding-top: 20px;"><strong>Justin Ernest Mateo</strong></p>
-    <p style="font-size: larger; text-align: center;"><strong>justin27mateo@gmail.com</strong></p>
-    <div class="three-column-layout">
-        <div class="small-image-container">
-            <a href="https://www.linkedin.com/in/justin-mateo/">
-                <img src="media/about/linkedin.png" alt="Link 1" class="small-image">
-            </a>
-            <a href="https://github.com/jmateo27">
-                <img src="media/about/github.png" alt="Link 2" class="small-image">
-            </a>
-        </div>
-        
-        <div class="headshot-container">
-            <img src="media/about/headshot.jpg" alt="My Headshot" class="headshot">
-        </div>
-        
-        <div class="small-image-container">
-            <a href="https://www.strava.com/athletes/84038093">
-                <img src="media/about/strava.png" alt="Link 3" class="small-image">
-            </a>
-            <a href="https://open.spotify.com/user/justinmateo">
-                <img src="media/about/spotify.png" alt="Link 4" class="small-image">
-            </a>
-        </div>
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;border-radius:6px}
+.nav ul a:hover{background:var(--bg2)}
+.nav .btn{min-height:40px;padding:8px 14px}
+@media(max-width:720px){.nav .wrap{gap:0 12px;padding-top:6px}.nav ul{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -6px}.nav ul a{padding:10px 10px;white-space:nowrap;font-size:15px}}
+</style>
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top">Justin Mateo</a>
+  <ul>
+   <li><a href="#projects">Projects</a></li>
+   <li><a href="#experience">Experience</a></li>
+   <li><a href="#skills">Skills</a></li>
+   <li><a href="#about">About</a></li>
+  </ul>
+  <a class="btn pri" href="https://jmateo27.github.io/media/resume.pdf">Resume (PDF)</a>
+ </div>
+</nav>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.who img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--bg2)}
+.who .meta{line-height:1.4}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.015em;margin-bottom:18px}
+.hero p.big{font-size:19px;color:var(--soft);max-width:54ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.log{width:100%;height:auto}
+.log text:not([font-family]){font-family:"Source Sans 3",sans-serif}
+.log .yr{font:700 13px Archivo,sans-serif;fill:var(--soft)}
+.log .cap{font-size:12px;fill:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.log{max-width:540px}}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="who">
+    <img src="assets/headshot.jpg" alt="Justin Mateo in a suit outside SFU" width="88" height="88">
+    <div class="meta">Justin Ernest Mateo, EIT<br>Vancouver, BC · English &amp; Tagalog</div>
+   </div>
+   <h1>Hardware &amp; embedded engineer, from RTL to real sensors.</h1>
+   <p class="big">I've built hardware pipelines in VHDL on FPGAs, written multithreaded C drivers for embedded Linux boards, and validated sensor electronics in the lab. Computer Engineering grad from SFU, now an EIT in Vancouver, heading deeper into digital design and computer architecture.</p>
+   <div class="cta">
+    <a class="btn pri" href="#projects">See projects</a>
+    <a class="btn" href="https://www.linkedin.com/in/justin-mateo/">LinkedIn</a>
+    <a class="btn" href="https://github.com/jmateo27">GitHub</a>
+    <a class="btn" href="https://jmateo27.github.io/media/resume.pdf">Resume</a>
+   </div>
+   <p class="meta" style="margin-top:14px">justin27mateo@gmail.com</p>
+  </div>
+
+  <svg class="log" viewBox="0 0 540 460" role="img" aria-labelledby="logt">
+   <title id="logt">A chip-style block diagram of my skills: digital design, embedded firmware, and hardware test and validation on a shared bus, with a dashed block for computer architecture and verification as what's next.</title>
+   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern></defs>
+   <rect x="0" y="0" width="540" height="460" rx="14" fill="#1f2a24"/>
+   <rect x="0" y="0" width="540" height="460" rx="14" fill="url(#grid)"/>
+   <g fill="#c9a24a"><rect x="-2" y="70" width="10" height="6"/><rect x="-2" y="110" width="10" height="6"/><rect x="-2" y="150" width="10" height="6"/><rect x="-2" y="300" width="10" height="6"/><rect x="-2" y="340" width="10" height="6"/><rect x="-2" y="380" width="10" height="6"/>
+   <rect x="532" y="70" width="10" height="6"/><rect x="532" y="110" width="10" height="6"/><rect x="532" y="150" width="10" height="6"/><rect x="532" y="300" width="10" height="6"/><rect x="532" y="340" width="10" height="6"/><rect x="532" y="380" width="10" height="6"/></g>
+   <text x="28" y="40" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#e9efe9" letter-spacing=".04em">JM-2019 · SoC</text>
+   <text x="512" y="40" text-anchor="end" font-size="12" fill="#9fb3a7">rev 2026</text>
+   <!-- bus -->
+   <rect x="28" y="222" width="484" height="16" rx="3" fill="#2f3d35"/>
+   <path d="M36 230H504" stroke="#7fa8ff" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite"/></path>
+   <text x="270" y="256" text-anchor="middle" font-size="11" fill="#9fb3a7">shared bus · C / VHDL / Python</text>
+   <!-- blocks -->
+   <g font-family="Source Sans 3,sans-serif">
+    <rect x="28" y="64" width="232" height="134" rx="8" fill="#f4f1e8"/>
+    <text x="44" y="92" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#1d1f1c">Digital design</text>
+    <text x="44" y="116" font-size="13.5" fill="#4a4d47">VHDL · some Verilog · FPGA</text>
+    <text x="44" y="136" font-size="13.5" fill="#4a4d47">DMA, FFT, BNN layers</text>
+    <text x="44" y="156" font-size="13.5" fill="#4a4d47">Vivado/Vitis · ModelSim</text>
+    <rect x="44" y="172" width="70" height="14" rx="3" fill="#1f56c9"/><text x="79" y="183" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="600">ZedBoard</text>
+    <path d="M144 198V222" stroke="#c9a24a" stroke-width="3"/>
+
+    <rect x="280" y="64" width="232" height="134" rx="8" fill="#f4f1e8"/>
+    <text x="296" y="92" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#1d1f1c">Embedded firmware</text>
+    <text x="296" y="116" font-size="13.5" fill="#4a4d47">C / C++ · embedded Linux</text>
+    <text x="296" y="136" font-size="13.5" fill="#4a4d47">SPI · I²C · UART · BLE · PWM</text>
+    <text x="296" y="156" font-size="13.5" fill="#4a4d47">Multithreaded, real-time</text>
+    <rect x="296" y="172" width="86" height="14" rx="3" fill="#1f56c9"/><text x="339" y="183" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="600">BeagleBone</text>
+    <path d="M396 198V222" stroke="#c9a24a" stroke-width="3"/>
+
+    <rect x="28" y="270" width="232" height="134" rx="8" fill="#f4f1e8"/>
+    <text x="44" y="298" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#1d1f1c">Hardware test</text>
+    <text x="44" y="322" font-size="13.5" fill="#4a4d47">Scopes · DAQ · soldering</text>
+    <text x="44" y="342" font-size="13.5" fill="#4a4d47">Validation to ISO / ASTM</text>
+    <text x="44" y="362" font-size="13.5" fill="#4a4d47">Python &amp; MATLAB analysis</text>
+    <rect x="44" y="378" width="86" height="14" rx="3" fill="#1f56c9"/><text x="87" y="389" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="600">Sensor lab</text>
+    <path d="M144 238V270" stroke="#c9a24a" stroke-width="3"/>
+
+    <rect x="280" y="270" width="232" height="134" rx="8" fill="none" stroke="#7fa8ff" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="296" y="298" font-family="Archivo,sans-serif" font-weight="700" font-size="17" fill="#e9efe9">Next on the bench</text>
+    <text x="296" y="322" font-size="13.5" fill="#c4d2c9">Computer architecture</text>
+    <text x="296" y="342" font-size="13.5" fill="#c4d2c9">RTL design &amp; verification</text>
+    <text x="296" y="362" font-size="13.5" fill="#c4d2c9">Hardware for ML</text>
+    <path d="M396 238V270" stroke="#7fa8ff" stroke-width="3" stroke-dasharray="4 4"/>
+   </g>
+   <text x="28" y="436" font-size="12" fill="#9fb3a7">Block diagram of me · solid = shipped, dashed = in progress</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+.feat{display:grid;gap:28px}
+.fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fp:nth-child(even) .ph{order:2}
+.ph{position:relative;background:var(--bg2);min-height:280px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fp .tx{padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0}
+.fp:nth-child(even) .tx{padding-left:clamp(20px,3vw,32px);padding-right:0}
+.fp .ctx{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.fp h3{font-size:24px;margin-bottom:10px}
+.fp p{margin:0 0 12px;color:var(--soft)}
+.fp ul{margin:0 0 14px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
+.more{margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.mini h4{margin:0 0 4px;font:700 17px/1.25 Archivo,sans-serif}
+.mini p{margin:0 0 8px;font-size:15px;color:var(--soft)}
+.mini a{font-size:15px;font-weight:600}
+@media(max-width:760px){.fp{grid-template-columns:1fr}.fp:nth-child(even) .ph{order:0}.fp .tx,.fp:nth-child(even) .tx{padding:0 20px 22px}.ph{min-height:240px}}
+</style>
+<section class="band alt" id="projects">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede">Hardware and embedded builds: custom IP on FPGAs, drivers on embedded Linux, and systems where several subsystems have to work together in real time. Code is on GitHub.</p>
+  <div class="feat">
+   <article class="fp">
+    <div class="ph"><img src="assets/pianotiles.jpg" alt="Piano Tiles running on two monitors from a ZedBoard" loading="lazy"></div>
+    <div class="tx">
+     <div class="ctx">Advanced digital system design · Jan – Apr 2024</div>
+     <h3>Hardware-accelerated Piano Tiles</h3>
+     <p>The classic rhythm game built on a ZedBoard (Zynq) FPGA, with the audio pipeline done in custom hardware. Two-person team; I worked on every block and the final integration.</p>
+     <ul>
+      <li>VHDL IP blocks: DMA, FFT, tile generator, button debouncing, VGA and audio drivers.</li>
+      <li>Real-time pipeline: song data moves by DMA through an FFT block to drive tile generation.</li>
+      <li>Dual-core C software in Vivado/Vitis for interrupts, sprite rendering and hardware/software integration.</li>
+     </ul>
+     <div class="links"><a href="https://jmateo27.github.io/media/projects/pianotiles/group_report.pdf">Group report</a><a href="https://jmateo27.github.io/media/projects/pianotiles/individual_report.pdf">My report</a><a href="https://github.com/jmateo27/Piano-Tiles">GitHub</a></div>
     </div>
+   </article>
+   <article class="fp">
+    <div class="ph"><img src="assets/frisme.jpg" alt="The FrisMe frisbee launcher on demo day at SFU" loading="lazy"></div>
+    <div class="tx">
+     <div class="ctx">SFU capstone · Jan – Sep 2024 · electrical lead</div>
+     <h3>FrisMe: automated frisbee launcher</h3>
+     <p>A launcher that throws curved passes so Ultimate players can practise catching them. Six-person team (AeroToss).</p>
+     <ul>
+      <li>Embedded control in C on a BeagleBone Green: multithreaded, with TCP-style acknowledgements between subsystems.</li>
+      <li>C drivers for SPI, I²C and UART (BLE, IMU, encoders) plus PWM motor control.</li>
+      <li>Machine vision in Python on an NVIDIA Jetson; React Native app for control.</li>
+      <li>Owned the electrical design: power budget, ADC, converters, fuses and relays.</li>
+     </ul>
+     <div class="links"><a href="https://www.youtube.com/watch?v=xaikjXwYxQ4">Watch the demo</a><a href="https://github.com/jmateo27/FrisMe">GitHub</a></div>
+    </div>
+   </article>
+   <article class="fp">
+    <div class="ph"><img src="assets/spotabone.jpg" alt="Spot-A-Bone music box set up for demo day" loading="lazy"></div>
+    <div class="tx">
+     <div class="ctx">Embedded &amp; real-time systems · Oct – Dec 2022</div>
+     <h3>Spot-A-Bone: tap-to-play music box</h3>
+     <p>Tap an NFC tag to play a song on Spotify, with face-recognition login and gesture-controlled playback.</p>
+     <ul>
+      <li>C/C++ drivers for the NFC transceiver, USB camera, light sensors and buttons in a multithreaded system.</li>
+      <li>Cross-compiled for the BeagleBone's ARM processor; led integration of all subsystems.</li>
+      <li>OpenCV face recognition, Spotify API driver and SQL Server interface in Python.</li>
+     </ul>
+     <div class="links"><a href="https://www.youtube.com/watch?v=N_a7jBxSQI0">Watch the demo</a><a href="https://github.com/jmateo27/Spot-a-bone">GitHub</a></div>
+    </div>
+   </article>
+  </div>
 
-    
+  <div class="more">
+   <h3>More projects</h3>
+   <div class="grid">
+    <div class="mini" style="border-color:var(--acc)"><h4>Binary Neural Network on FPGA</h4><p>Digit classifier in VHDL: DMA feeding batch-norm, ReLU, dense and softmax layers in parallel; weights trained in Python; every layer verified with ModelSim testbenches. 2023.</p><a href="https://github.com/jmateo27/BNN-on-FPGA">GitHub</a></div>
+    <div class="mini"><h4>EmoTune</h4><p>CNN that tags songs with complex emotions from vocal features; 200-song dataset, TensorFlow. 2024.</p></div>
+    <div class="mini"><h4>S-Talk</h4><p>Real-time terminal chat in C using UDP sockets and multithreading. 2022.</p></div>
+    <div class="mini"><h4>CSV Filter Tool</h4><p>C++ command-line processor (Boost, LLVM, Parabix) averaging 0.20 s/MB, with a pytest regression suite. 2021.</p></div>
+    <div class="mini"><h4>Titanic Survival Predictor</h4><p>scikit-learn models with feature engineering, 87% accuracy. 2022.</p></div>
+    <div class="mini"><h4>Rush Hour solver</h4><p>A* search in Java using obstructing cars as the heuristic. 2021.</p></div>
+    <div class="mini"><h4>Graduate Admissions System</h4><p>C++ with inheritance and linked lists. 2020.</p><a href="https://github.com/jmateo27/ENSC-251-Final-Project">GitHub</a></div>
+    <div class="mini"><h4>Vending Machine Controller</h4><p>Six-state FSM in VHDL, 98% grade. 2020.</p><a href="https://github.com/jmateo27/Vending-Machine-Controller">GitHub</a></div>
+    <div class="mini"><h4>Ambilamp</h4><p>First-year Arduino design project. 2019.</p><a href="https://www.youtube.com/watch?v=IG-oa3-ogV8">Video</a> · <a href="https://github.com/jmateo27/Ambilamp">GitHub</a></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <section id="about-me">
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding:0 0 36px 28px}
+.tl>li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.tl .when{color:var(--soft);font-size:15px;white-space:nowrap}
+.tl .org{color:var(--soft);font-weight:600;margin:2px 0 10px}
+.tl ul{margin:0;padding-left:20px;max-width:78ch}
+.tl ul li{margin-bottom:6px}
+.tl b{font-weight:600}
+.minor{color:var(--soft);font-size:16px;padding-left:28px}
+</style>
+<section class="band" id="experience">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">Probes that send data from 300 ft underground, smart-home sensors, lab calibration systems: the common thread is getting hardware, firmware and data to agree.</p>
+  <ol class="tl">
+   <li>
+    <div class="head"><h3>Electrical Engineer (EIT), R&amp;D</h3><span class="when">Feb 2026 – present</span></div>
+    <div class="org">ConeTec Investigations · Burnaby, BC</div>
+    <ul>
+     <li>Test and characterize the electronics and mechanical response of a <b>new cone penetrometer design</b> now heading to production; analysis fed directly into design decisions.</li>
+     <li>Design and C# software work on an in-house <b>sensor calibration system</b> built to ISO 22476-1:2022 and ASTM standards, now launched.</li>
+     <li>Research <b>temperature compensation</b> for the cone's sensors; write up every analysis as a quality report (Python) and present findings to the team.</li>
+    </ul>
+   </li>
+   <li>
+    <div class="head"><h3>Embedded R&amp;D Developer</h3><span class="when">Feb 2025 – Feb 2026</span></div>
+    <div class="org">Adara Systems · Burnaby, BC</div>
+    <ul>
+     <li>Led embedded and electrical design of a <b>low-voltage chalk detection probe</b> that sends data from 300+ ft underground; field-tested at four sites across Canada, the US, the UK and Chile.</li>
+     <li>Built MATLAB tools on proprietary algorithms that cut <b>5+ minutes from every cone calibration</b>.</li>
+     <li>Wrote an Excel macro that tells repair techs which parts to replace and drafts the client message, saving <b>30+ minutes per repair</b>.</li>
+     <li>Designed a course-style BLE project to teach two colleagues embedded systems, projected to cut CPT setup time by 10+ minutes.</li>
+     <li>Tested cone sensors against ASTM standards and repaired modules down to PCB-level soldering.</li>
+    </ul>
+   </li>
+   <li>
+    <div class="head"><h3>Project Management Co-op</h3><span class="when">Sep – Dec 2023</span></div>
+    <div class="org">Arlo Technologies Canada · Richmond, BC</div>
+    <ul>
+     <li>Coordinated the launch of <b>Multi-Sensor V2 and Hub V2</b> across internal teams and contractors (weekly meetings, Jira); thousands of units sold since.</li>
+     <li>Worked with firmware and hardware teams on more robust detection logic to <b>fix smoke and CO false positives</b>.</li>
+     <li>Wrote test plans and data analyses that led to SW/HW revisions; the process was adopted on three projects.</li>
+    </ul>
+   </li>
+   <li>
+    <div class="head"><h3>Electromechanical Engineer Co-op</h3><span class="when">Jan – Aug 2021</span></div>
+    <div class="org">ConeTec Investigations · Burnaby, BC</div>
+    <ul>
+     <li>Led development of ConeTec's <b>iBPT data acquisition system</b> (amplifiers, low-pass filters, NI DAQs, custom LabVIEW), now running in two trailers.</li>
+     <li>Wrote a MATLAB coefficient program for the resistivity probe that took error from <b>5% to under 0.3%</b>, meeting ASTM B193-20.</li>
+     <li>Wrote documentation, test plans and training material in Confluence.</li>
+    </ul>
+   </li>
+  </ol>
+  <p class="minor">Also: Seasonal sales associate, Levi Strauss &amp; Co. (Nov 2024 – Jan 2025) · Line cook leading the appetizers station, Earls Kitchen + Bar (2018 – 2020).</p>
+ </div>
+</section>
 
-        <div class="about-me-image">
-            <div class="image-wrapper">
-                <img src="media/about/onmymind2.jpg" alt="Engineering Iron Rings!">
-                <p class="caption">Engineering Iron Rings!</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/onmymind.jpg" alt="On my mind...">
-                <p class="caption">This is on my mind...</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/hike.jpg" alt="My favourite view-point so far!">
-                <p class="caption">My favourite view-point so far!</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/bike.jpg" alt="My current road bike!">
-                <p class="caption">My current road bike!</p>
-            </div>
-            
-        </div>
 
-        <div class="about-me-content">
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>Summary</h1>
-                </div>
-                <p style="text-indent: 20px;">
-                    I am a recent grad with a Bachelor of Applied Sciences in Computer Engineering from Simon Fraser University. I am eager to utilize everything 
-                    I have learned so far and keep building upon my skillset. Take a look around my site and you'll learn much more about me!
-                </p>
-            </div>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+dl.sk{margin:16px 0 0;display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px 18px}
+dl.sk dt{font-weight:600}
+dl.sk dd{margin:0;color:var(--soft)}
+.edu{border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:16px}
+.edu p{margin:6px 0;color:var(--soft)}
+.edu ul{margin:10px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:520px){dl.sk{grid-template-columns:1fr;gap:2px}dl.sk dd{margin-bottom:12px}}
+</style>
+<section class="band alt" id="skills">
+ <div class="wrap two">
+  <div>
+   <h2>Skills</h2>
+   <dl class="sk">
+    <dt>Digital design</dt><dd>VHDL, some Verilog; FPGA design on Zynq/ZedBoard; DMA, FFT and custom IP; testbenches in ModelSim; Vivado/Vitis, Quartus</dd>
+    <dt>Languages</dt><dd>C, C++, Python, C#, MATLAB, ARM assembly, Java, SQL</dd>
+    <dt>Embedded</dt><dd>BeagleBone, ESP32, STM32, Arduino; SPI, I²C, UART, BLE, PWM; multithreaded and real-time systems</dd>
+    <dt>Hardware &amp; lab</dt><dd>Oscilloscope, function generator, multimeter, DAQs, soldering and PCB rework; Altium, LTspice</dd>
+    <dt>Data &amp; tools</dt><dd>Python/MATLAB analysis, LabVIEW, TensorFlow, scikit-learn, git, make/CMake, Linux, Jira</dd>
+        <dt>Ways of working</dt><dd>Test plans, technical reports, validating against standards (ISO, ASTM), sprint planning, AI-assisted development</dd>
+   </dl>
+  </div>
+  <div>
+   <h2>Education</h2>
+   <div class="edu">
+    <h3>BASc, Computer Engineering</h3>
+    <p>Simon Fraser University · 2019 – 2024<br>With Distinction &amp; Co-op · CGPA 3.59 / 4.33</p>
+    <ul>
+     <li>Dean's Honour Roll, six terms</li>
+     <li>Advanced digital system design, digital logic, embedded/real-time systems, microelectronics, OS, AI/ML</li>
+     <li>SFU Team Phantom (controls) and Team Guardian (electrical)</li>
+    </ul>
+   </div>
+   <p class="meta" style="margin-top:14px">Engineer in Training (EIT), and the proud owner of an Iron Ring.</p>
+  </div>
+ </div>
+</section>
 
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>My Skills</h1>
-                </div>
-                <p style="text-indent: 20px;">
-                    Computer Engineering at SFU and my previous experience has taught me a lot about software, firmware, hardware and mechanical problem-solving. <br><br>Listed below are technologies I have experience with:
-                    <br><br><strong>Software/Firmware</strong>
-                    <ul style="list-style-type: square;">
-                        <li><strong>Data Structures & Algorithms</strong>: C, C++, Python & Java</li>
-                        <li><strong>Embedded or Multi-threaded Systems</strong>: C, C++ & Python</li>
-                        <li><strong>Artificial Intelligence</strong>: Python</li>
-                        <li><strong>Database Systems</strong>: SQL - SQL Server</li>
-                        <li><strong>Statistics and Data Analysis</strong>: Python & MATLAB</li>
-                        <li><strong>Operating Systems</strong>: Windows & Linux - Debian or Ubuntu</li>
-                    </ul>
-                    <strong>Hardware</strong>
-                    <ul style="list-style-type: square;">
-                        <li><strong>Advanced Digital System Design</strong>: VHDL & some Verilog</li>
-                        <li><strong>Microelectronics</strong></li>
-                        <li><strong>Engineering Lab Equipment</strong></li>
-                    </ul>
-                    <strong>Soft Skills</strong>
-                    <ul style="list-style-type: square;">
-                        <li><strong>Project Management</strong></li>
-                        <li><strong>Bilingual</strong> - English & Tagalog</li>
-                        <li>Adaptable, Cooperative, Coordinated, Independent, Inquisitive</li>
-                    </ul>
-                </p>
-            </div>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,56px);align-items:center}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px}
+.goals{margin:14px 0 0;padding-left:20px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <h2>Outside work</h2>
+   <p>When I'm in focus mode it's embedded side projects: getting lots of small subsystems to come together into one working thing is the best feeling. Otherwise I'm outside on the road bike, snowboarding, or hiking, and inside it's One Piece, board games or video games.</p>
+   <p style="margin-bottom:0"><b>On the list:</b></p>
+   <ul class="goals">
+    <li>Finish the Whistler Gran Fondo in under 5 hours</li>
+    <li>Land a backflip on a snowboard</li>
+    <li>Build a simple online multiplayer game</li>
+    <li>Ship a practical AI side project</li>
+   </ul>
+   <div class="links" style="margin-top:18px"><a href="https://www.strava.com/athletes/84038093">Strava</a><a href="https://open.spotify.com/user/justinmateo">Spotify</a></div>
+  </div>
+  <div class="gal">
+   <figure><img src="assets/snowboard.jpg" alt="Justin snowboarding in goggles" loading="lazy"><figcaption>Snowboarding</figcaption></figure>
+   <figure><img src="assets/bike.jpg" alt="Justin's road bike on a stand" loading="lazy"><figcaption>Current road bike</figcaption></figure>
+   <figure><img src="assets/hike.jpg" alt="Mountain view from a hike" loading="lazy"><figcaption>Favourite viewpoint</figcaption></figure>
+   <figure><img src="assets/ironring.jpg" alt="Classmates showing their Iron Rings" loading="lazy"><figcaption>Iron Ring day</figcaption></figure>
+  </div>
+ </div>
+</section>
 
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>Work Experience</h1>
-                    <p>
-                        <strong>
-                            Embedded R&D Developer Contract @ Adara Systems Ltd.
-                            <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Feb. 2025 - Jul. 2025</span>
-                        </strong>
-                        <ul style="list-style-type: square;">
-                            <li>Led the embedded and electrical design of a low voltage chalk detection probe capable of sending data from at least 300 feet down in the ground. Now in the prototype phase, it is undergoing field testing at four sites: in Canada, the US, the UK and Chile.</li>
-                            <li>Created MATLAB applications utilizing proprietary algorithms to speed up the cone calibration process, saving >5 minutes for every cone.</li>
-                            <li>Implemented an Excel macro for repair technicians to use to automatically determine which parts must be replaced, which saves the data and creates a message to send to the client. This saves over 30 minutes of determining and tracking the justification of a part replacement.</li>
-                            <li>Designed a “course-like” project for two colleagues to learn embedded systems – creating a system that uses BLE communication to transmit data rather than through cables. Being in the proof-of-concept stage now, it is projected to reduce CPT set up time by 10+ minutes.</li>
-                            <li>Tested the functionality of cone modules’ sensors and ensure that the mechanical structure of cones satisfies ASTM standards.</li>
-                            <li>Repaired the cone modules by replacing sensors and making solder adjustments on the inner PCB.</li>
-                        </ul>
-                    </p>
-                    <p>
-                        <strong>
-                            Seasonal Store Sales Associate @ Levi Strauss & Co.
-                            <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Nov. 2024 - Jan. 2025</span>
-                        </strong>
-                    </p>
-                    <p>
-                        <strong>
-                            Project Management Co-op @ Arlo Technologies Canada
-                            <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Sep. 2023 - Dec. 2023</span>
-                        </strong>
-                        <ul style="list-style-type: square;">
-                            <li>Communicated with internal teams to manage the launch of Arlo’s Multi-Sensor V2 & Hub V2 in weekly meetings and Jira – also coordinated with external contractors. As of the launch of these products, thousands of these units have been sold.</li>
-                            <li>Resolved issues of false positives of smoke & carbon monoxide alarm detection in the Multi-Sensor V2 through collaborating with firmware and hardware teams to develop more robust detection logic.</li>
-                            <li>Delivered comprehensive data analyses through well thought-out test plans and proposed software and hardware revisions to the Project Management and SW/HW teams. This process was adopted for three projects which successfully moved forward.</li>
-                        </ul>
-                    </p>
-                    <p>
-                        <strong>
-                            Electrical/Mechanical Engineering Co-op @ Conetec Investigations Inc.
-                            <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Jan. 2021 - Dec. 2021</span>
-                        </strong>
-                        <ul style="list-style-type: square;">
-                            <li>Led the development and enhancement of Conetec’s iBPT system - now being used in two trailers, each generating thousands of dollars per job. Utilizing amplifiers, low-pass filters and National Instruments DAQs interfaced with custom LabVIEW software for the iBPT DAS.</li>
-                            <li>Created detailed documentation, test plans, and training materials using Confluence to make further development and production efficient.</li>
-                            <li>Looked into several different methods of generating coefficients for the development of Conetec’s Resistivity probe – implemented a MATLAB program that improved sensor accuracy from having 5% to &lt;0.3% relative error, satisfying the ASTM B193-20 standard.</li>
-                        </ul>
-                    </p>
-                    <p>
-                        <strong>
-                            Line Cook @ Earls Kitchen + Bar Richmond
-                            <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Jul. 2018 - Dec. 2020</span>
-                        </strong>
-                        <ul style="list-style-type: square;">
-                            <li>Improved communication skills by utilizing teamwork to get through rushes.</li>
-                            <li>Leadership skills used to lead the appetizers team to effectively manage time and orders.</li>
-                        </ul>
-                    </p>
-                </div>
-            </div>
+<style>
+.foot{background:var(--s5);color:#f3efe8;padding:clamp(48px,7vw,80px) 0 32px}
+.foot h2{color:#fff}
+.foot p{color:#d9d2c7;max-width:56ch}
+.foot .btn{border-color:#f3efe8;color:#f3efe8}
+.foot .btn.pri{background:#fff;border-color:#fff;color:#1d1f1c}
+.small{max-width:none!important;margin-top:48px;font-size:14px;color:#b9b0a3;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+</style>
+<footer class="foot" id="contact">
+ <div class="wrap">
+  <h2>Say hello</h2>
+  <p>Always happy to talk FPGAs, embedded projects, or a good ride around Vancouver.</p>
+  <div class="cta">
+   <a class="btn pri" href="mailto:justin27mateo@gmail.com">justin27mateo@gmail.com</a>
+   <a class="btn" href="https://www.linkedin.com/in/justin-mateo/">LinkedIn</a>
+   <a class="btn" href="https://github.com/jmateo27">GitHub</a>
+   <a class="btn" href="https://jmateo27.github.io/media/resume.pdf">Resume (PDF)</a>
+  </div>
+  <p class="small">© 2026 Justin Ernest Mateo · Vancouver, BC</p>
+ </div>
+</footer>
 
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>Education</h1>
-                </div>
-                <p>
-                    <strong>
-                        BASc. in Computer Engineering with Distinction @ Simon Fraser University
-                        <span style="font-style: italic; font-size:smaller; display: block; text-align: right;">Sep. 2019 - Aug. 2024</span>
-                    </strong>
-                    <ul style="list-style-type: square;">
-                        <li><strong>Deans Honour Roll</strong> Summer 2020, Fall 2020, Spring 2022, Summer 2022, Summer 2023, Summer 2024.</li>
-                        <li><strong>3.59/4.33 CGPA.</strong></li>
-                        <li>Embedded/Real-time Systems; Software Engineering; Data Structures & Algorithms; AI & ML; Database Systems; Operating Systems; Advanced Digital Logic Design; Feedback Control Systems; Microelectronics; Electrical Circuits.</li>
-                        <li><strong>SFU Team Phantom</strong>Controls Team Member</li>
-                        <li><strong>SFU Team Guardian</strong>Electrical Team Member</li>
-                    </ul>
-                </p>
-            </div>
-
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>My Goals</h1>
-                </div>
-                <p>
-                    I have many goals that I want to get done within the next year:
-                    <ul style="list-style-type: square;">
-                        <li>Get a full-time job!</li>
-                        <li>Make a simple online multiplayer game.</li>
-                        <li>Finish a project using artificial intelligence in a practical way.</li>
-                        <li>More and more side projects.</li>
-                        <li>Finish the Gran Fondo @ Whistler in under 5 hours.</li>
-                        <li>Do a backflip on a snowboard.</li>
-                    </ul>
-                </p>
-            </div>
-
-            <div class="heading-parent">
-                <div class="heading-container">
-                    <h1>My Interests</h1>
-                </div>
-                <p style="text-indent: 20px;">
-                    When I am in focus mode, I love working on embedded projects as making many sub-systems come together to create one great system is so satisfying.
-                    <br>In my free time, I love to go outside to go cycling or go snowboarding. If I feel like staying inside, I'll be 
-                    <a href="https://www.crunchyroll.com/series/GRMG8ZQZR/one-piece">watching</a>/<a href="https://properlinker.com/mangas/5/one-piece">reading</a> 
-                    One Piece or playing video games.
-                </p>
-            </div>
-        </div>
-        
-        <div class="about-me-image">
-            
-            <div class="image-wrapper">
-                <img src="media/about/onepiece.PNG" alt="One Piece">
-                <p class="caption">Peak One Piece Arc</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/snowboarding.jpg" alt="Me snowboarding at Cypress!">
-                <p class="caption">Me snowboarding at Cypress!</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/snowboard.jpg" alt="My snowboard at Whistler!">
-                <p class="caption">My snowboard at Whistler!</p>
-            </div>
-            <div class="image-wrapper">
-                <img src="media/about/onepiece_moment.png" alt="My favourite One Piece scene right now">
-                <p class="caption">My favourite One Piece scene right now!</p>
-            </div>
-        </div>
-
-    </section>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            setupTabs(1, '#tabsHeader');
-            displayImage(image, '#image-item');
-            console.log(document.querySelector('#tabsHeader').innerHTML);
-        });
-    </script>
 </body>
 </html>
