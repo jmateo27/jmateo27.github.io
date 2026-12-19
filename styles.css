@@ -1,18 +1,6 @@
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#fbfbf9,#0b0f0d);
-  --panel:light-dark(#ffffff,#121915);
-  --ink:light-dark(#0e1110,#eef2ef);
-  --muted:light-dark(#59615d,#a3ada8);
-  --line:light-dark(#e3e7e4,#24302a);
-  --pine:light-dark(#14533f,#6cc59f);
-  --pine-soft:light-dark(#e8f1ec,#16271f);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbfbf9;--panel:#ffffff;--ink:#0e1110;--muted:#59615d;--line:#e3e7e4;--pine:#14533f;--pine-soft:#e8f1ec;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0f0d;--panel:#121915;--ink:#eef2ef;--muted:#a3ada8;--line:#24302a;--pine:#6cc59f;--pine-soft:#16271f;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f0d;--panel:#121915;--ink:#eef2ef;--muted:#a3ada8;--line:#24302a;--pine:#6cc59f;--pine-soft:#16271f;}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -38,8 +26,8 @@ img{display:block;max-width:100%;height:auto}
 
 /* hero */
 .hero{min-height:calc(100svh - 77px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:48px;padding-block:56px 72px}
-.status{display:flex;align-items:center;gap:10px;font:500 12.5px/1.4 var(--mono);color:var(--muted);margin:0 0 28px;letter-spacing:.02em}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 4px var(--pine-soft);flex:none}
+.status{display:block;font:500 12.5px/1.4 var(--mono);color:var(--muted);margin:0 0 28px;letter-spacing:.02em}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pine);margin-right:12px;vertical-align:middle;position:relative;top:-1px}
 .name{font-family:var(--serif);font-weight:600;font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.035em;margin:0 0 28px;display:flex;flex-direction:column}
 .name em{font-style:italic;font-weight:500;color:var(--pine);padding-left:.5em}
 .role{font-size:clamp(18px,2.2vw,22px);color:var(--muted);margin:0 0 18px}
