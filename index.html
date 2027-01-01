@@ -46,19 +46,6 @@
       <p class="cta"><a class="btn" href="#projects">See projects</a><a class="btn line" href="media/resume.pdf">Resume (PDF)</a></p>
     </div>
   </header>
-  <section class="filter wrap" id="filter" aria-labelledby="filterH" hidden>
-    <div class="ftop">
-      <h2 id="filterH">Try it: clean up this signal</h2>
-      <p>The faint line is a noisy sensor. Move the slider to set a low-pass filter. Too high lets the noise through. Too low smears the edges.</p>
-    </div>
-    <svg id="plot" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Noisy signal with the filtered signal on top"><path id="raw"/><path id="out"/></svg>
-    <div class="fctl">
-      <label for="cut">Cutoff <output id="cutV" for="cut"></output></label>
-      <input id="cut" type="range" min="0" max="100" value="92">
-      <p id="verdict" aria-live="polite"></p>
-    </div>
-    <p class="fnote">Made-up data and a second-order Butterworth filter, running in your browser.</p>
-  </section>
 </div>
 
 <main id="main" tabindex="-1">
