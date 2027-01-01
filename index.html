@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Justin Mateo, EIT | Sensors, embedded and FPGA</title>
+<meta name="description" content="Justin Mateo, EIT. Sensor R&amp;D in Burnaby, BC: testing, calibration and signal processing, plus FPGA and embedded projects.">
+<meta name="theme-color" content="#1E3217">
+<link rel="canonical" href="https://jmateo27.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jmateo27.github.io/">
+<meta property="og:title" content="Justin Mateo, EIT">
+<meta property="og:description" content="Sensor R&amp;D in Burnaby, BC: testing, calibration and signal processing, plus FPGA and embedded projects.">
+<meta property="og:image" content="https://jmateo27.github.io/assets/share-1200.jpg">
+<meta property="og:image:alt" content="Justin Mateo in a suit, smiling">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <nav class="nav wrap" aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="themeBtn" type="button" aria-label="Switch to dark mode">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    </button>
+  </nav>
+  <header class="wrap intro">
+    <h1>Justin Mateo</h1>
+    <div>
+      <p class="lede">I turn raw sensor signals into results people can trust.</p>
+      <p>Engineer in Training in sensor R&amp;D at ConeTec, in Burnaby, BC. I test sensors, calibrate them and track down the noise. I also build FPGA and embedded projects.</p>
+      <p class="cta"><a class="btn" href="#projects">See projects</a><a class="btn line" href="media/resume.pdf">Resume (PDF)</a></p>
+    </div>
+  </header>
+  <section class="filter wrap" id="filter" aria-labelledby="filterH" hidden>
+    <div class="ftop">
+      <h2 id="filterH">Try it: clean up this signal</h2>
+      <p>The faint line is a noisy sensor. Move the slider to set a low-pass filter. Too high lets the noise through. Too low smears the edges.</p>
+    </div>
+    <svg id="plot" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Noisy signal with the filtered signal on top"><path id="raw"/><path id="out"/></svg>
+    <div class="fctl">
+      <label for="cut">Cutoff <output id="cutV" for="cut"></output></label>
+      <input id="cut" type="range" min="0" max="100" value="92">
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <p class="fnote">Made-up data and a second-order Butterworth filter, running in your browser.</p>
+  </section>
+</div>
+
+<main id="main" tabindex="-1">
+
+<section id="work" class="wrap sec">
+  <h2>Work</h2>
+  <ol class="jobs" role="list">
+    <li>
+      <div class="when"><b>ConeTec</b><span>Electrical Engineer (EIT), R&amp;D</span><span>Feb 2026 to now</span></div>
+      <ul>
+        <li>Test and characterize cone penetrometer designs, comparing variants under matched conditions so the results can steer the design.</li>
+        <li>Built a temperature compensation method for the sensors, now under evaluation.</li>
+        <li>Built Python FFT, spectrogram and filtering tools that trace noise in field data to its cause.</li>
+        <li>Add features and fix bugs in the in-house calibration software, built to industry standards, and review teammates' code.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="when"><b>Adara Systems (ConeTec)</b><span>Embedded R&amp;D Developer</span><span>Feb 2025 to Feb 2026</span></div>
+      <ul>
+        <li>Led the embedded and electrical design of a low-voltage chalk detection probe, built to send data over a 4–20 mA loop from 300+ ft underground.</li>
+        <li>Built MATLAB tools that save 5+ minutes on every cone calibration.</li>
+        <li>Wrote an Excel macro that tells repair technicians which parts to replace and drafts the client message, saving 30+ minutes a repair.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="when"><b>Arlo Technologies</b><span>Project Management Co-op</span><span>Sep to Dec 2023</span></div>
+      <ul>
+        <li>Coordinated the launch of the Multi-Sensor V2 and Hub V2 across internal teams and contractors.</li>
+        <li>Wrote test plans and data analyses for smoke and CO false alarms. The process was adopted on three projects.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="when"><b>ConeTec</b><span>Electromechanical Engineer Co-op</span><span>Jan to Aug 2021</span></div>
+      <ul>
+        <li>Led development of a field data acquisition system: amplifiers, low-pass filters, NI DAQs and custom LabVIEW. It now runs in two trailers.</li>
+        <li>Wrote a MATLAB program that cut resistivity probe error from 5% to under 0.3%, within the industry standard.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section id="projects" class="band">
+  <div class="wrap sec">
+  <h2>Projects</h2>
+
+  <article class="lead">
+    <div class="ptext">
+      <h3>Piano Tiles on an FPGA</h3>
+      <p class="facts">ZedBoard (Zynq-7000), VHDL and C. Team of two, Jan to Apr 2024.</p>
+      <p>A rhythm game that gets its tiles from the song itself: each slice of audio goes through an FFT, and the strongest frequency becomes a tile. I designed the tile generator in VHDL, set up the FFT and DMA around it, and led the hardware and software integration. My partner built the video, menus and scoring.</p>
+      <p class="links"><a href="https://github.com/jmateo27/Piano-Tiles">Code on GitHub</a><a href="media/projects/pianotiles/group_report.pdf">Group report (PDF)</a><a href="media/projects/pianotiles/individual_report.pdf">My report (PDF)</a></p>
+    </div>
+    <img src="assets/pianotiles-675.webp" width="675" height="900" alt="Piano Tiles on two monitors, driven by a ZedBoard on the desk" loading="lazy" decoding="async">
+    <ol class="chain" role="list" aria-label="How a song becomes tiles">
+      <li><b>Song in memory</b><span>Audio samples in DDR</span></li>
+      <li><b>AXI DMA</b><span>Streams samples without using the CPU</span></li>
+      <li><b>FFT</b><span>2048 points, Xilinx IP</span></li>
+      <li class="mine"><b>Tile generator</b><span>My VHDL block. Scans 1,024 bins for the peak, then raises an interrupt</span></li>
+      <li><b>ARM cores</b><span>One runs the game and the VGA display, the other plays the audio</span></li>
+    </ol>
+  </article>
+
+  <article class="proj">
+    <img src="assets/frisme-hood-720.webp" width="720" height="540" alt="The launcher from the side: a drive wheel, a frisbee in the loader, and the wiring underneath" loading="lazy" decoding="async">
+    <div class="ptext">
+      <h3>FrisMe, a frisbee launcher</h3>
+      <p class="facts">BeagleBone Green, C. Six-person capstone, Jan to Sep 2024.</p>
+      <p>It throws curved passes so Ultimate players can practise catching alone. I was electrical lead: power budget, converters, fuses and relays. I also wrote multithreaded C and the SPI, I²C, UART and PWM drivers that run the motors and sensors. On demo day it threw curved passes as designed.</p>
+      <p class="links"><a href="https://www.youtube.com/watch?v=xaikjXwYxQ4">Watch the demo</a></p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <img src="assets/spotabone-675.webp" width="675" height="900" alt="The Spot-A-Bone box with its camera and screen, next to the bone-shaped NFC tags" loading="lazy" decoding="async">
+    <div class="ptext">
+      <h3>Spot-A-Bone, a tap-to-play music box</h3>
+      <p class="facts">BeagleBone, C and C++. Team of four, Oct to Dec 2022.</p>
+      <p>Tap a bone-shaped NFC tag and its song plays on Spotify. We wrote drivers for the NFC reader, camera, light sensors and buttons, and I led the integration of all the parts.</p>
+      <p class="links"><a href="https://www.youtube.com/watch?v=N_a7jBxSQI0">Watch the demo</a></p>
+    </div>
+  </article>
+
+  <h3 class="smallh">Smaller builds</h3>
+  <ul class="rows" role="list">
+    <li><b><a href="https://github.com/jmateo27/BNN-on-FPGA">Binary neural network blocks</a></b><span>Team project. VHDL blocks for a digit classifier, unit-tested in ModelSim. The top level was not finished.</span><span>2023</span></li>
+    <li><b>EmoTune</b><span>A neural network that labels songs by emotion, trained on a 200-song dataset we built.</span><span>2024</span></li>
+    <li><b>S-Talk</b><span>Terminal chat between computers, in C with UDP sockets and threads.</span><span>2022</span></li>
+    <li><b>CSV filter</b><span>A fast C++ command-line tool, 0.20 s per MB, with a pytest regression suite.</span><span>2021</span></li>
+    <li><b><a href="https://github.com/jmateo27/Vending-Machine-Controller">Vending machine controller</a></b><span>A six-state machine in VHDL.</span><span>2020</span></li>
+  </ul>
+  </div>
+</section>
+
+<section id="about" class="wrap sec">
+  <h2>About</h2>
+  <div class="about">
+    <img src="assets/headshot-2026-800.webp" srcset="assets/headshot-2026-480.webp 480w, assets/headshot-2026-800.webp 800w" sizes="(max-width:800px) 60vw, 340px" width="800" height="1201" alt="Justin Mateo in a suit, smiling with arms crossed" loading="lazy" decoding="async">
+    <div>
+      <p class="lede">My favourite feeling in engineering is lots of small subsystems coming together into one working thing.</p>
+      <dl>
+        <div><dt>Education</dt><dd>BASc in Computer Engineering with Distinction and Co-op, Simon Fraser University, 2024. CGPA 3.59 / 4.33, Dean's Honour Roll for six terms.</dd></div>
+        <div><dt>Registration</dt><dd>Engineer in Training, Engineers and Geoscientists BC.</dd></div>
+        <div><dt>Test and signals</dt><dd>Calibration, FFT and spectrograms, IIR filtering, temperature compensation, measurement uncertainty, NI DAQs, LabVIEW.</dd></div>
+        <div><dt>Digital design</dt><dd>VHDL, Verilog (coursework), AXI, DMA, Zynq, Vivado, Vitis, Quartus, ModelSim.</dd></div>
+        <div><dt>Embedded</dt><dd>C, C++, embedded Linux, BeagleBone, STM32, Pico 2, SPI, I²C, UART, BLE, PWM.</dd></div>
+        <div><dt>Also</dt><dd>Python, MATLAB, git, oscilloscope, soldering and PCB rework. I speak English and Tagalog.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="life">
+    <p>Outside work I run, ride, snowboard and hike. My best half marathon is 1:42:27, and I'm training for my first marathon, BMO Vancouver, on May 2, 2027. After that: a half Ironman, the Whistler Gran Fondo in under five hours, and a backflip on a snowboard. Indoors it's One Piece. <a href="https://www.strava.com/athletes/84038093">Strava</a></p>
+    <div class="photos">
+      <img src="assets/snowboard-900.webp" srcset="assets/snowboard-480.webp 480w, assets/snowboard-900.webp 900w" sizes="(max-width:800px) 46vw, 380px" width="900" height="675" alt="Justin snowboarding in goggles" loading="lazy" decoding="async">
+      <img src="assets/bike-900.webp" srcset="assets/bike-480.webp 480w, assets/bike-900.webp 900w" sizes="(max-width:800px) 46vw, 380px" width="900" height="675" alt="Justin's road bike on a stand" loading="lazy" decoding="async">
+      <img src="assets/hike-960.webp" srcset="assets/hike-480.webp 480w, assets/hike-960.webp 960w" sizes="(max-width:800px) 92vw, 380px" width="960" height="720" alt="Mountain view from a hike" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="foot">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p class="lede">I'm happy to talk sensors, FPGAs, embedded projects or a good run around Vancouver.</p>
+    <p class="mail"><a href="mailto:justin27mateo@gmail.com">justin27mateo@gmail.com</a><button class="btn line" id="copyMail" type="button" hidden>Copy</button></p>
+    <ul role="list">
+      <li><a href="https://www.linkedin.com/in/justin-mateo/">LinkedIn</a></li>
+      <li><a href="https://github.com/jmateo27">GitHub</a></li>
+      <li><a href="media/resume.pdf">Resume (PDF)</a></li>
+    </ul>
+    <p class="fine">© <span id="yr">2027</span> Justin Ernest Mateo. <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
